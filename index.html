@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatter — Messages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="rail" aria-label="Main navigation">
+      <button class="brand" aria-label="Chatter home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 21l4.7-1.2A8.8 8.8 0 1 0 12 3.2Z"/>
+          <circle cx="8.6" cy="12" r="1"/>
+          <circle cx="12" cy="12" r="1"/>
+          <circle cx="15.4" cy="12" r="1"/>
+        </svg>
+      </button>
+      <nav class="rail-nav">
+        <button class="rail-button active" aria-label="Messages" title="Messages">
+          <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 1.5V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>
+        </button>
+        <button class="rail-button" aria-label="People" title="People">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.4-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.5c2.9-.3 4.6 1.2 5 3.5"/></svg>
+        </button>
+        <button class="rail-button" aria-label="Calls" title="Calls">
+          <svg viewBox="0 0 24 24"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.6 10.4 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5V17l-4-1-1.4 2.1a15 15 0 0 1-9.7-9.7L8 7 7 3Z"/></svg>
+        </button>
+        <button class="rail-button" aria-label="Saved" title="Saved">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+        </button>
+      </nav>
+      <button class="profile" aria-label="Open profile">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Your profile">
+        <span class="presence"></span>
+      </button>
+      <button class="theme-button" id="themeButton" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+    </aside>
+
+    <section class="chat-sidebar">
+      <header class="sidebar-header">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h1>Messages</h1>
+        </div>
+        <button class="icon-button compose-button" id="composeButton" aria-label="New message">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+        </button>
+      </header>
+
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search conversations" aria-label="Search conversations">
+        <kbd>⌘ K</kbd>
+      </label>
+
+      <div class="stories" aria-label="Stories">
+        <button class="story own-story" data-name="Your status">
+          <span class="story-ring"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt=""><span class="story-plus">+</span></span>
+          <span>Your story</span>
+        </button>
+        <button class="story" data-name="Maya">
+          <span class="story-ring"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt=""></span>
+          <span>Maya</span>
+        </button>
+        <button class="story" data-name="Alex">
+          <span class="story-ring"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt=""></span>
+          <span>Alex</span>
+        </button>
+        <button class="story" data-name="Sophia">
+          <span class="story-ring"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=160&q=80" alt=""></span>
+          <span>Sophia</span>
+        </button>
+      </div>
+
+      <div class="conversation-heading">
+        <span>Recent chats</span>
+        <button aria-label="Filter conversations">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+        </button>
+      </div>
+
+      <div class="conversation-list" id="conversationList">
+        <button class="conversation active" data-conversation="maya">
+          <div class="avatar-wrap"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt=""><span class="presence"></span></div>
+          <div class="conversation-copy"><div class="conversation-top"><strong>Maya Johnson</strong><time>10:42</time></div><div class="conversation-bottom"><p>The photos look amazing!</p><span class="unread">2</span></div></div>
+        </button>
+        <button class="conversation" data-conversation="alex">
+          <div class="avatar-wrap"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt=""><span class="presence away"></span></div>
+          <div class="conversation-copy"><div class="conversation-top"><strong>Alex Morgan</strong><time>9:18</time></div><div class="conversation-bottom"><p>Sent a photo</p><span class="muted-state">✓✓</span></div></div>
+        </button>
+        <button class="conversation" data-conversation="sophia">
+          <div class="avatar-wrap"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=160&q=80" alt=""></div>
+          <div class="conversation-copy"><div class="conversation-top"><strong>Sophia Chen</strong><time>Yesterday</time></div><div class="conversation-bottom"><p>That sounds perfect.</p></div></div>
+        </button>
+        <button class="conversation" data-conversation="studio">
+          <div class="avatar-wrap group-avatar"><span>DD</span></div>
+          <div class="conversation-copy"><div class="conversation-top"><strong>Design Crew</strong><time>Mon</time></div><div class="conversation-bottom"><p><b>Jordan:</b> Uploaded 3 files</p><span class="unread">5</span></div></div>
+        </button>
+        <button class="conversation" data-conversation="noah">
+          <div class="avatar-wrap"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80" alt=""></div>
+          <div class="conversation-copy"><div class="conversation-top"><strong>Noah Williams</strong><time>Sun</time></div><div class="conversation-bottom"><p>See you next week!</p></div></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div class="chat-person">
+          <button class="mobile-back" id="mobileBack" aria-label="Back to conversations">←</button>
+          <div class="avatar-wrap"><img id="chatAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt=""><span class="presence"></span></div>
+          <div><h2 id="chatName">Maya Johnson</h2><p><span class="online-dot"></span> Active now</p></div>
+        </div>
+        <div class="chat-actions">
+          <button class="icon-button" aria-label="Search in conversation"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
+          <button class="icon-button call-button" data-call="voice" aria-label="Start voice call"><svg viewBox="0 0 24 24"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.6 10.4 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5V17l-4-1-1.4 2.1a15 15 0 0 1-9.7-9.7L8 7 7 3Z"/></svg></button>
+          <button class="icon-button call-button" data-call="video" aria-label="Start video call"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3Z"/></svg></button>
+          <button class="icon-button more-button" aria-label="More options"><span></span><span></span><span></span></button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="date-divider"><span>Today</span></div>
+        <div class="message-row incoming">
+          <img class="message-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="">
+          <div class="message-stack">
+            <div class="bubble">Hey! Did you see the latest designs?</div>
+            <time>10:31 AM</time>
+          </div>
+        </div>
+        <div class="message-row outgoing">
+          <div class="message-stack">
+            <div class="bubble">Yes! I just finished going through them.</div>
+            <time>10:33 AM <span>✓✓</span></time>
+          </div>
+        </div>
+        <div class="message-row outgoing">
+          <div class="message-stack">
+            <div class="bubble">The color direction is so good — especially the new palette.</div>
+            <time>10:34 AM <span>✓✓</span></time>
+          </div>
+        </div>
+        <div class="message-row incoming">
+          <img class="message-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="">
+          <div class="message-stack">
+            <div class="bubble photo-bubble"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Modern studio interior"></div>
+            <time>10:39 AM</time>
+          </div>
+        </div>
+        <div class="message-row incoming">
+          <img class="message-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="">
+          <div class="message-stack">
+            <div class="bubble">The photos look amazing! This is exactly the energy we wanted.</div>
+            <time>10:42 AM</time>
+          </div>
+        </div>
+      </div>
+
+      <footer class="composer">
+        <div class="reply-preview" id="replyPreview" hidden>
+          <div><span>Replying to</span><strong id="replyText"></strong></div>
+          <button id="cancelReply" type="button" aria-label="Cancel reply">×</button>
+        </div>
+        <button class="composer-button attach-button" aria-label="Attach file">
+          <svg viewBox="0 0 24 24"><path d="m20.5 11.5-8.7 8.7a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 1 1-2.8-2.8l8.7-8.7"/></svg>
+        </button>
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" type="text" placeholder="Type a message..." autocomplete="off" aria-label="Message">
+          <button type="button" class="emoji-button" aria-label="Add emoji">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".7" fill="currentColor" stroke="none"/><path d="M8.5 14c1 2 6 2 7 0"/></svg>
+          </button>
+          <div class="emoji-picker" id="emojiPicker" aria-hidden="true">
+            <button type="button">😀</button><button type="button">😂</button><button type="button">😍</button>
+            <button type="button">👍</button><button type="button">🎉</button><button type="button">❤️</button>
+          </div>
+          <button type="submit" class="send-button" aria-label="Send message">
+            <svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4Z"/></svg>
+          </button>
+        </form>
+      </footer>
+    </section>
+  </main>
+
+  <div class="story-modal" id="storyModal" aria-hidden="true">
+    <button class="story-close" aria-label="Close story">×</button>
+    <div class="story-card">
+      <div class="story-progress"><span></span></div>
+      <div class="story-user"><img id="storyImage" src="" alt=""><strong id="storyName"></strong></div>
+    </div>
+
+    <div class="modal-overlay" id="newChatModal" aria-hidden="true">
+      <div class="modal-card">
+        <header><div><p>New conversation</p><h3>Start a chat</h3></div><button class="modal-close" data-close-modal aria-label="Close">×</button></header>
+        <label class="modal-search"><span>⌕</span><input id="newChatSearch" type="search" placeholder="Search people"></label>
+        <div class="contact-list">
+          <button data-contact="Jordan Lee"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt=""><span><strong>Jordan Lee</strong><small>Available</small></span></button>
+          <button data-contact="Emma Wilson"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt=""><span><strong>Emma Wilson</strong><small>Active 12m ago</small></span></button>
+          <button data-contact="Liam Garcia"><img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=160&q=80" alt=""><span><strong>Liam Garcia</strong><small>Active yesterday</small></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="call-overlay" id="callOverlay" aria-hidden="true">
+      <div class="call-card">
+        <p id="callStatus">Calling Maya Johnson...</p>
+        <img id="callAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=85" alt="">
+        <h3 id="callName">Maya Johnson</h3>
+        <div class="call-controls">
+          <button aria-label="Mute">🎙</button>
+          <button class="hangup" id="hangupButton" aria-label="End call">⌕</button>
+          <button aria-label="Speaker">◉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
