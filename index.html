@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FIRSTCHAT — Messages</title>
+  <meta name="theme-color" content="#1e2a26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FIRSTCHAT">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/firstchat-180.png">
+  <link rel="icon" href="icons/firstchat.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -60,6 +66,9 @@
           <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.4-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.2"/><path d="M15.5 14.5c2.9-.3 4.6 1.2 5 3.5"/></svg>
         </button>
       </nav>
+      <button class="rail-button notification-button" id="notificationButton" aria-label="Enable notifications" title="Enable notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+      </button>
       <button class="profile" id="signOutButton" aria-label="Sign out" title="Sign out">
         <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Your profile">
         <span class="presence"></span>
@@ -99,9 +108,17 @@
           <div class="avatar-wrap"><img id="chatAvatar" src="" alt="" hidden></div>
           <div><h2 id="chatName">Choose a conversation</h2><p id="chatStatus">Start a chat with someone you know.</p></div>
         </div>
+        <div class="chat-actions">
+          <button class="icon-button" id="voiceCallButton" type="button" aria-label="Start voice call" title="Voice call" disabled>
+            <svg viewBox="0 0 24 24"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7.7 9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1 2.5Z"/></svg>
+          </button>
+          <button class="icon-button" id="videoCallButton" type="button" aria-label="Start video call" title="Video call" disabled>
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+          </button>
+        </div>
       </header>
 
-      <div class="messages" id="messages"><p class="messages-empty">Choose a person to start a private conversation.</p></div>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Private conversation messages"><p class="messages-empty">Choose a person to start a private conversation.</p></div>
 
       <footer class="composer">
         <div class="reply-preview" id="replyPreview" hidden>
@@ -131,6 +148,24 @@
       <label class="modal-search"><span>⌕</span><input id="newChatSearch" type="search" placeholder="Find someone by name or username"></label>
       <div class="contact-list" id="contactList"><p class="list-empty">Search for a registered FIRSTCHAT user.</p></div>
     </div>
+  </div>
+
+  <div class="call-overlay" id="callOverlay" aria-hidden="true" hidden>
+    <section class="call-card" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+      <p id="callStatus">Connecting securely...</p>
+      <img id="callAvatar" alt="" hidden>
+      <h3 id="callTitle">FIRSTCHAT call</h3>
+      <div class="call-media" id="callMedia" hidden>
+        <video id="remoteVideo" autoplay playsinline></video>
+        <video id="localVideo" autoplay playsinline muted></video>
+      </div>
+      <audio id="remoteAudio" autoplay></audio>
+      <div class="call-controls">
+        <button id="acceptCallButton" type="button" aria-label="Accept call" title="Accept call" hidden>✓</button>
+        <button id="declineCallButton" type="button" class="hangup" aria-label="Decline call" title="Decline call" hidden>×</button>
+        <button id="endCallButton" type="button" class="hangup" aria-label="End call" title="End call" hidden>×</button>
+      </div>
+    </section>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

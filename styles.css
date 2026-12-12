@@ -83,8 +83,11 @@ button { cursor: pointer; }
 .rail-button.active { background: var(--green); color: white; box-shadow: 0 7px 18px rgba(0,0,0,.16); }
 .rail-button svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.profile { width: 42px; height: 42px; position: relative; margin-top: auto; padding: 0; }
+.profile { width: 42px; height: 42px; position: relative; margin-top: 12px; padding: 0; }
 .profile img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.notification-button { margin-top: auto; color: #cbd7d2; }
+.notification-button.enabled { color: #a4e0bf; }
+.notification-button:disabled { opacity: .5; cursor: not-allowed; }
 
 .chat-sidebar {
   border-right: 1px solid var(--line);
@@ -202,6 +205,7 @@ button { cursor: pointer; }
 .chat-person p { margin: 0; color: #8d9298; font-size: 11.5px; }
 .online-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #42a777; margin-right: 4px; }
 .chat-actions { display: flex; align-items: center; gap: 8px; }
+.chat-actions .icon-button:disabled { opacity: .45; cursor: not-allowed; }
 .more-button { display: flex; align-items: center; justify-content: center; gap: 3px; }
 .more-button span { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 
@@ -356,10 +360,19 @@ button { cursor: pointer; }
 .call-card { width: min(390px, calc(100vw - 32px)); height: 520px; border-radius: 24px; background: linear-gradient(145deg, #35594a, #162720); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 24px 80px rgba(0,0,0,.32); }
 .call-card p { color: rgba(255,255,255,.68); font-size: 12px; }
 .call-card img { width: 130px; height: 130px; border: 4px solid rgba(255,255,255,.16); border-radius: 50%; object-fit: cover; }
-.call-card h3 { margin: 18px 0 70px; font-family: "Manrope", sans-serif; }
+.call-card h3 { margin: 18px 0 24px; font-family: "Manrope", sans-serif; }
 .call-controls { display: flex; gap: 22px; }
 .call-controls button { width: 54px; height: 54px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: white; }
 .call-controls .hangup { background: #dc5d5d; transform: rotate(135deg); font-size: 18px; }
+.call-card > p { margin: 20px 0 12px; }
+.call-card > h3 { max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.call-media { position: relative; width: min(340px, calc(100% - 32px)); height: 260px; margin: 0 auto 20px; overflow: hidden; border-radius: 16px; background: #0c1511; }
+.call-media video { width: 100%; height: 100%; object-fit: cover; }
+.call-media video#localVideo { position: absolute; right: 10px; bottom: 10px; width: 92px; height: 124px; border: 2px solid rgba(255,255,255,.75); border-radius: 10px; }
+.call-card audio { display: none; }
+.call-overlay.open { z-index: 40; }
+.call-overlay.open .call-card { max-height: calc(100vh - 32px); }
+.call-controls button:disabled { opacity: .5; cursor: not-allowed; }
 
 body.dark {
   --ink: #edf1ef;
@@ -533,7 +546,10 @@ body.dark .auth-footer { color: #9ba49f; }
   .mobile-back { display: grid; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--panel); color: var(--ink); place-items: center; }
   .chat-person { gap: 7px; }
   .chat-person .avatar-wrap { display: none; }
-  .chat-actions .icon-button:nth-child(1) { display: none; }
+  .chat-actions .icon-button { width: 34px; height: 34px; }
+  .chat-actions { gap: 4px; }
+  .call-card { height: min(520px, calc(100vh - 32px)); }
+  .call-media { height: min(260px, 34vh); }
   .composer { padding: 10px 12px; }
   .reply-preview { left: 12px; right: 12px; }
   .auth-card { padding: 30px 24px; }
