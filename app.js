@@ -22,7 +22,7 @@ let client = null;
 let currentUser = null;
 let activeConversation = null;
 let activeMembers = [];
-let messageChannel = null;
+let messageChannel = null; let conversationOpenRequest = 0;
 let replyTarget = null;
 let authMode = "signin";
 let toastTimer;
@@ -199,13 +199,13 @@ async function loadConversations() {
   if (!activeConversation && conversations.length) await openConversation(conversations[0].id);
 }
 
-async function openConversation(conversationId) {
+async function openConversation(conversationId) { const requestId = ++conversationOpenRequest; if (window.innerWidth <= 760) { document.querySelector('.chat-sidebar').classList.add('mobile-open'); document.querySelector('.chat-panel').classList.add('mobile-open'); } messageInput.disabled = true; messageForm.querySelector('[type="submit"]').disabled = true; messages.replaceChildren(); const loading = document.createElement('p'); loading.className = 'messages-empty'; loading.textContent = 'Loading private messages...'; messages.appendChild(loading);
   const { data: members, error } = await client
     .from("conversation_members")
     .select("user_id, profiles(display_name, avatar_url)")
-    .eq("conversation_id", conversationId);
+    .eq("conversation_id", conversationId); if (requestId !== conversationOpenRequest) return;
   if (error) {
-    showToast(`Could not open this chat: ${error.message}`);
+    showToast(`Could not open this chat: ${error.message}`); loading.textContent = "This conversation could not be opened.";
     return;
   }
 
@@ -221,16 +221,16 @@ async function openConversation(conversationId) {
   chatStatus.textContent = "Private conversation";
   chatAvatar.hidden = !activeConversation.avatar;
   if (activeConversation.avatar) chatAvatar.src = activeConversation.avatar;
-  messageInput.disabled = false;
-  messageForm.querySelector('[type="submit"]').disabled = false;
-  await loadMessages();
-  await subscribeToMessages(conversationId);
+  messageInput.disabled = true;
+  messageForm.querySelector('[type="submit"]').disabled = true;
+  const loaded = await loadMessages(conversationId, requestId); if (loaded === false || requestId !== conversationOpenRequest) return; messageInput.disabled = false; messageForm.querySelector("button[type=submit]").disabled = false;
+  await subscribeToMessages(conversationId, requestId);
   document.querySelectorAll(".conversation").forEach((item) => {
     item.classList.toggle("active", item.dataset.conversationId === conversationId);
   });
 }
 
-function renderMessage(message) {
+function renderMessage(message) { if (messages.querySelector(".messages-empty")) messages.querySelector(".messages-empty").remove();
   if (messages.querySelector(`[data-message-id="${message.id}"]`)) return;
   const ownMessage = message.sender_id === currentUser.id;
   const sender = message.profiles || {};
@@ -271,15 +271,15 @@ function renderMessage(message) {
   messages.appendChild(row);
 }
 
-async function loadMessages() {
+async function loadMessages(conversationId, requestId) {
   const { data, error } = await client
     .from("messages")
     .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!messages_reply_to_fkey(id, body, profiles!messages_sender_id_fkey(display_name))")
-    .eq("conversation_id", activeConversation.id)
-    .order("created_at", { ascending: true })
-    .limit(200);
+    .eq("conversation_id", conversationId)
+    .order("created_at", { ascending: false })
+    .limit(200); if (requestId !== conversationOpenRequest || !activeConversation || activeConversation.id !== conversationId) return false;
   if (error) {
-    showToast(`Could not load messages: ${error.message}`);
+    showToast(`Could not load messages: ${error.message}`); messages.querySelector(".messages-empty").textContent = "Could not load your private messages. Please try again."; return false;
     return;
   }
 
@@ -291,12 +291,12 @@ async function loadMessages() {
     messages.appendChild(empty);
     return;
   }
-  data.forEach(renderMessage);
+  data.reverse().forEach(renderMessage);
   messages.scrollTop = messages.scrollHeight;
 }
 
-async function subscribeToMessages(conversationId) {
-  if (messageChannel) await client.removeChannel(messageChannel);
+async function subscribeToMessages(conversationId, requestId) {
+  if (messageChannel) { await client.removeChannel(messageChannel); messageChannel = null; } if (requestId !== conversationOpenRequest || !activeConversation || activeConversation.id !== conversationId) return;
   messageChannel = client
     .channel(`conversation:${conversationId}`)
     .on("postgres_changes", {
@@ -304,7 +304,7 @@ async function subscribeToMessages(conversationId) {
       schema: "public",
       table: "messages",
       filter: `conversation_id=eq.${conversationId}`
-    }, async (payload) => {
+    }, async (payload) => { if (!activeConversation || activeConversation.id !== conversationId) return;
       const { data, error } = await client
         .from("messages")
         .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!messages_reply_to_fkey(id, body, profiles!messages_sender_id_fkey(display_name))")
@@ -314,7 +314,7 @@ async function subscribeToMessages(conversationId) {
         showToast(`A new message arrived but could not be displayed: ${error.message}`);
         return;
       }
-      renderMessage(data);
+      if (!activeConversation || activeConversation.id !== conversationId) return; renderMessage(data);
       messages.scrollTop = messages.scrollHeight;
       loadConversations();
     })
