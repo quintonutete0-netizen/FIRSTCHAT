@@ -334,7 +334,7 @@ function renderMessage(message) {
 async function loadMessages(conversationId, requestId) {
   const { data, error } = await client
     .from("messages")
-    .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!messages_reply_to_fkey(id, body, profiles!messages_sender_id_fkey(display_name))")
+    .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!reply_to(id, body, profiles!messages_sender_id_fkey(display_name))")
     .eq("conversation_id", conversationId)
     .order("created_at", { ascending: false })
     .limit(200);
@@ -382,7 +382,7 @@ async function subscribeToMessages(conversationId, requestId) {
     if (!activeConversation || activeConversation.id !== conversationId) return;
       const { data, error } = await client
         .from("messages")
-        .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!messages_reply_to_fkey(id, body, profiles!messages_sender_id_fkey(display_name))")
+        .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!reply_to(id, body, profiles!messages_sender_id_fkey(display_name))")
         .eq("id", payload.new.id)
         .single();
       if (error) {
@@ -1125,7 +1125,7 @@ messageForm.addEventListener("submit", async (event) => {
   document.getElementById("replyPreview").hidden = true;
   const { data: sentMessage, error: fetchError } = await client
     .from("messages")
-    .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!messages_reply_to_fkey(id, body, profiles!messages_sender_id_fkey(display_name))")
+    .select("id, conversation_id, sender_id, body, reply_to, created_at, profiles!messages_sender_id_fkey(display_name, avatar_url), reply:messages!reply_to(id, body, profiles!messages_sender_id_fkey(display_name))")
     .eq("id", data.id)
     .single();
   if (fetchError) showToast(`Message sent, but could not be displayed: ${fetchError.message}`);
