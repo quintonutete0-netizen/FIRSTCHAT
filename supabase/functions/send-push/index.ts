@@ -2,8 +2,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
 const appUrl = "https://firstchat101.github.io/FIRSTCHAT/";
+const appOrigin = new URL(appUrl).origin;
 const corsHeaders = {
-  "Access-Control-Allow-Origin": appUrl.slice(0, -1),
+  "Access-Control-Allow-Origin": appOrigin,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
@@ -23,7 +24,7 @@ Deno.serve(async (request: Request) => {
   if (request.method !== "POST") {
     return respond(405, { error: "Method not allowed" });
   }
-  if (request.headers.get("origin") !== appUrl.slice(0, -1)) {
+  if (request.headers.get("origin") !== appOrigin) {
     return respond(403, { error: "Origin is not allowed" });
   }
 
@@ -115,7 +116,7 @@ Deno.serve(async (request: Request) => {
     return respond(200, { sent: 0 });
   }
 
-  webpush.setVapidDetails("https://firstchat101.github.io", vapidPublicKey, vapidPrivateKey);
+  webpush.setVapidDetails(appOrigin, vapidPublicKey, vapidPrivateKey);
   const payload = JSON.stringify({ title, body, tag, url: url.href });
   const results = await Promise.all(subscriptions.map(async (subscription) => {
     try {
